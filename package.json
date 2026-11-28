@@ -1,0 +1,57 @@
+{
+  "name": "@rasyid_rafi/opencode-zcode",
+  "version": "0.1.0",
+  "description": "Run ZCode (official app-server) inside OpenCode as a LanguageModelV3 provider",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && cp src/bridge-mcp.cjs dist/bridge-mcp.cjs",
+    "test": "bun test",
+    "test:pack": "node scripts/pack-smoke.mjs",
+    "test:unit": "ZCODE_LIVE=0 bun test test/protocol.test.ts test/bridge.test.ts test/session.test.ts test/registry.test.ts test/convert.test.ts test/plugin.test.ts test/compose.test.ts test/lifecycle.test.ts test/startup.test.ts test/cancel.test.ts test/timer.test.ts test/death.test.ts test/late.test.ts test/multi.test.ts test/preattach.test.ts test/correlation.test.ts test/frames.test.ts test/provider-schema.test.ts test/provider-request.test.ts test/teardown.test.ts test/snapshot.test.ts test/identity.test.ts test/sdk-id-uniqueness.test.ts test/bridge-trace-regression.test.ts test/bridge-envelope.test.ts test/trace-file.test.ts test/plugin-trace-disposal.test.ts test/packaging.test.ts test/capture-evidence.test.ts test/pack-smoke-safety.test.ts",
+    "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json && bun test",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@ai-sdk/provider": "3.0.8",
+    "@opencode/plugin": "2.2.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "bun": ">=1.4.4",
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "opencode",
+    "zcode",
+    "zai",
+    "glm",
+    "adapter",
+    "mcp"
+  ]
+}
